@@ -1,0 +1,398 @@
+.wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+  padding: 6rem clamp(1.5rem, 5vw, 4rem);
+}
+
+.hero {
+  display: grid;
+  gap: 2.5rem;
+  padding: clamp(2.5rem, 5vw, 4rem);
+  border-radius: 32px;
+  background: linear-gradient(135deg, rgba(27, 49, 36, 0.85), rgba(11, 27, 25, 0.72));
+  border: 1px solid var(--card-border);
+  box-shadow: 0 32px 65px rgba(0, 0, 0, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -30% -10% auto;
+  height: 320px;
+  background: radial-gradient(circle at center, rgba(255, 214, 112, 0.35) 0%, transparent 70%);
+  filter: blur(12px);
+  z-index: 0;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+}
+
+.kicker {
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.heroTitle {
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  line-height: 1.1;
+  margin: 0.75rem 0 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.heroLead {
+  font-size: 1.1rem;
+  color: rgba(250, 252, 246, 0.85);
+  max-width: 48ch;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.statCard {
+  padding: 1.5rem;
+  border-radius: 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(16px);
+  display: grid;
+  gap: 0.3rem;
+  position: relative;
+}
+
+.statValue {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.statLabel {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.storyBoard {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.storyIntro {
+  max-width: 680px;
+  color: rgba(246, 252, 246, 0.86);
+  font-size: 1.05rem;
+}
+
+.storyGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.storyCard {
+  padding: 1.8rem;
+  border-radius: 24px;
+  background: linear-gradient(155deg, rgba(17, 38, 30, 0.9), rgba(13, 24, 20, 0.7));
+  border: 1px solid var(--card-border);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.storyNumber {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.storyTitle {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.seedCycle {
+  display: grid;
+  gap: 2rem;
+  background: linear-gradient(125deg, rgba(21, 47, 33, 0.9), rgba(19, 34, 35, 0.85));
+  border: 1px solid var(--card-border);
+  border-radius: 32px;
+  padding: clamp(2rem, 5vw, 3rem);
+}
+
+.seedHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.seedHeader h2 {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 600;
+}
+
+.seedHeader p {
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+.seedContent {
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.timeline {
+  list-style: none;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.timelineItem {
+  padding: 1.25rem 1.35rem;
+  border-radius: 18px;
+  border: 1px solid rgba(143, 220, 127, 0.28);
+  background: rgba(8, 20, 16, 0.5);
+  position: relative;
+}
+
+.timelineItem::before {
+  content: attr(data-step);
+  position: absolute;
+  top: -0.9rem;
+  left: 1.35rem;
+  background: var(--accent);
+  color: #062410;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.timelineItem h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.35rem;
+}
+
+.timelineItem p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.seedCanvas {
+  position: relative;
+  border-radius: 24px;
+  padding: 2.4rem;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(148, 226, 164, 0.35), transparent 60%),
+    rgba(8, 20, 12, 0.55);
+  border: 1px solid rgba(122, 202, 139, 0.35);
+  overflow: hidden;
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.expansionRing {
+  position: absolute;
+  border: 1px dashed rgba(143, 220, 127, 0.65);
+  border-radius: 999px;
+  animation: breathe 8s ease-in-out infinite;
+}
+
+.expansionRing:nth-child(1) {
+  width: 140px;
+  height: 140px;
+  animation-delay: -2s;
+}
+
+.expansionRing:nth-child(2) {
+  width: 220px;
+  height: 220px;
+  animation-delay: -4s;
+}
+
+.expansionRing:nth-child(3) {
+  width: 320px;
+  height: 320px;
+  animation-delay: -6s;
+}
+
+.seedNode {
+  position: relative;
+  z-index: 1;
+  width: 120px;
+  height: 120px;
+  border-radius: 24px;
+  background: rgba(17, 37, 23, 0.95);
+  border: 1px solid rgba(143, 220, 127, 0.45);
+  display: grid;
+  place-items: center;
+  padding: 1.2rem;
+  text-align: center;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.swimSection {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  align-items: stretch;
+}
+
+.swimCard {
+  border-radius: 28px;
+  padding: 2rem;
+  background: rgba(13, 27, 31, 0.86);
+  border: 1px solid var(--card-border);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.swimCard h2 {
+  font-size: clamp(1.8rem, 4vw, 2.35rem);
+}
+
+.swimCard p {
+  color: var(--muted);
+}
+
+.swimCard ul {
+  list-style: disc;
+  margin-left: 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.waterViz {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 1px solid rgba(86, 173, 197, 0.65);
+  background: var(--water);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 320px;
+  box-shadow: inset 0 0 120px rgba(12, 44, 55, 0.65);
+}
+
+.wave {
+  position: absolute;
+  width: 140%;
+  height: 55%;
+  background: rgba(170, 231, 255, 0.18);
+  border-radius: 45% 55% 35% 65%;
+  animation: wave 14s linear infinite;
+}
+
+.wave:nth-child(2) {
+  opacity: 0.35;
+  animation-duration: 18s;
+  animation-direction: reverse;
+}
+
+.wave:nth-child(3) {
+  opacity: 0.25;
+  animation-duration: 20s;
+  transform: translateY(12%);
+}
+
+.swimNote {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 1.8rem 2rem;
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  background: rgba(9, 26, 29, 0.7);
+  border: 1px solid rgba(155, 232, 255, 0.28);
+  color: rgba(226, 247, 250, 0.88);
+  margin-bottom: 2rem;
+  max-width: 340px;
+}
+
+.closing {
+  border-radius: 28px;
+  padding: clamp(2rem, 5vw, 3rem);
+  border: 1px solid rgba(255, 222, 173, 0.28);
+  background: linear-gradient(145deg, rgba(39, 34, 19, 0.88), rgba(58, 42, 20, 0.66));
+  display: grid;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.closing h3 {
+  font-size: 1.6rem;
+}
+
+.closing p {
+  color: rgba(250, 236, 214, 0.86);
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: scale(1.1);
+    opacity: 0.35;
+  }
+}
+
+@keyframes wave {
+  0% {
+    transform: translate(-20%, 10%);
+  }
+
+  50% {
+    transform: translate(-35%, -5%);
+  }
+
+  100% {
+    transform: translate(-50%, 10%);
+  }
+}
+
+@media (max-width: 768px) {
+  .wrapper {
+    padding: 4.5rem 1.25rem 3.5rem;
+    gap: 3rem;
+  }
+
+  .hero {
+    padding: 2.25rem;
+  }
+
+  .swimSection {
+    gap: 1.25rem;
+  }
+
+  .swimNote {
+    margin-bottom: 1.5rem;
+  }
+
+  .seedCanvas {
+    min-height: 220px;
+  }
+}
